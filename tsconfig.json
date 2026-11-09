@@ -1,0 +1,25 @@
+{
+  "extends": "@tsconfig/node-lts/tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./",
+    "sourceRoot": "./src",
+    "sourceMap": true,
+    "declaration": true,
+    "allowImportingTsExtensions": true,
+    "emitDeclarationOnly": true,
+    // Prisma ORM options
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "ignoreDeprecations": "6.0",
+    "lib": ["esnext"],
+    // Type Roots
+    "typeRoots": ["./node_modules/@types", "./src/types"],
+    "paths": {
+      "@/*": ["./*"]
+    }
+
+  },
+  "include": ["./**/*"],
+  "exclude": ["node_modules", "dist"]
+}
