@@ -1,49 +1,35 @@
-import passport from "passport"
-import { Strategy as JWTStrategy } from "passport-jwt"
-import bcrypt from "bcryptjs"
-import UserModel from "../models/User"
-import  { User } from "@/generated/prisma/client"
+import passport from "passport";
+import { Algorithm } from "jsonwebtoken";
+import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
+import fs from "node:fs/promises";
+import UserModel from "../models/users";
+import path from "node:path";
 
-const authenErrorMsg = "Authenticating Failed: Invalid User Email or Password";
-const customFields = {
-  usernameField: "email"
+process.loadEnvFile();
+const KEYS_DIR = process.env.KEYS_DIR ?? "./cryptoKeys";
+const pathToKey = path.join("./", KEYS_DIR, "id_rsa_pub.pem");
+const PUB_KEY = await fs.readFile(pathToKey, "utf8");
+
+const options = {
+  jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+  secretOrKey: PUB_KEY,
+  algorithms: ["RS256"] as Algorithm[],
 };
 
-const verifyCallback = async (
-  email: string,
-  password: string,
-  done: Function
-) => {
-  try {
-    const user = await UserModel.getUserByAttrs({email});
-    if (!user) {
-      return done(null, false, { message: authenErrorMsg })
-    }
+const strategy = new JwtStrategy(
+  options, (payload: { [key: string]: string }, done: Function) => {
+    UserModel.getUserById(payload.sub)
+      .then((user) => {
+        if (user) {
+          return done(null, user);
+        } else {
+          return done(null, false);
+        }
+      })
+      .catch((err) => done(err, null));
+  },
+);
 
-    const isValid = await bcrypt.compare(password, String(user.password))
-    return isValid
-      ? done(null, user as User)
-      : done(null, false, { message: authenErrorMsg });
-  } catch (err) {
-    return done(err)
-  }
-}
+passport.use(strategy);
 
-passport.serializeUser((user: User | any, done) => {
-  done(null, user.id);
-});
-
-passport.deserializeUser(async (id, done) => {
-  try {
-    const user = await UserModel.getUserById(String(id));
-    if (!user) {
-      return done(null, false);
-    }
-
-    done(null, user as User)
-  } catch (err) {
-    done(err);
-  }
-})
-
-passport.use(new JWTStrategy(customFields, verifyCallback));
+// const authenErrorMsg = "Authenticating Failed: Invalid User Email or Password";
