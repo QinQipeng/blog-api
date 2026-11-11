@@ -1,8 +1,5 @@
-import { Router } from "express";
-import { greetingGet } from "../controllers";
+import usersRouter from "./users"
 
-const router = Router()
-
-router.get("/", greetingGet)
-
-export default router
+export {
+  usersRouter
+}

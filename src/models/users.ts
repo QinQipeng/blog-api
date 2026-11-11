@@ -24,9 +24,9 @@ class UserModel {
     })
   }
 
-  async createUser(user: NewUser): Promise<void> {
+  async createUser(user: NewUser): Promise<User> {
     try {
-      await this.repo.create({
+      return await this.repo.create({
         data: {
           ...user
         }
