@@ -8,10 +8,50 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid()) @db.Uuid
-  username  String   @unique
-  email     String   @unique
-  password  String
+  id       String @id @default(uuid()) @db.Uuid
+  username String @unique
+  email    String @unique
+  password String
+
+  posts Post[]
+  comments Comment[]
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+}
+
+model Post {
+  id      String @id @default(uuid()) @db.Uuid
+  title   String @db.Text
+  content String @db.Text
+  status  Status @default(Unknown)
+
+  publisherId String @db.Uuid @map("publisher_id")
+  publisher   User   @relation(fields: [publisherId], references: [id])
+
+  comments  Comment[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+}
+
+model Comment {
+  content String @db.Text
+
+  senderId String @db.Uuid @map("sender_id")
+  sender User @relation(fields: [senderId], references: [id])
+
+  postId String @db.Uuid @map("post_id")
+  post Post @relation(fields: [postId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  @@unique([senderId, postId])
+}
+
+enum Status {
+  Unknown
+  Draft
+  Published
 }
