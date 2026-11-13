@@ -1,5 +1,9 @@
 import usersRouter from "./users"
+import postsRouter from "./posts"
+import commentsRouter from "./comments"
 
-export {
-  usersRouter
+export default {
+  usersRouter,
+  postsRouter,
+  commentsRouter
 }
