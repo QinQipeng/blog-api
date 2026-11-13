@@ -1,18 +1,17 @@
 import { Router } from "express";
 import passport from "passport";
-import { loginPost, protectedGet, registerPost } from "../controllers/users";
+import controller from "../controllers/users";
 import { authenticateJwt } from "../auth/passport";
 
 const router = Router();
 
-router.post("/login", loginPost);
-router.post("/register", registerPost);
+router.post("/login", controller.loginPost);
+router.post("/register", controller.registerPost);
 
 router.use(authenticateJwt);
-router.get("/protected", protectedGet);
 router.route("/:username")
-  .get(() => {})
-  .put(() => {})
-  .delete(() => {});
+  .get(controller.getUserInfoGet)
+  .put(controller.updateInfoPost)
+  .delete(controller.delAcctDelete);
 
 export default router;
