@@ -1,9 +1,8 @@
-import { PrismaClient, User } from "@/generated/prisma/client";
+import { User } from "@/generated/prisma/client";
 import { DatabaseError } from "pg";
 import { prisma } from "@/src/lib/prisma";
 
 type NewUser = Omit<User, "id" | "createdAt" | "updatedAt">;
-type NewInfo = Partial<NewUser>;
 
 class UserModel {
   private readonly repo: typeof prisma.user;
@@ -13,16 +12,14 @@ class UserModel {
   }
 
   async getUserByAttrs(
-    attr: { email: string } | { username: string },
+    attr: { email: string } | { username: string } | { id: string },
   ): Promise<User | null> {
     return await this.repo.findUnique({
       where: attr,
-    });
-  }
-
-  async getUserById(id: string): Promise<User | null> {
-    return await this.repo.findUnique({
-      where: { id: id },
+      include: {
+        posts: true,
+        comments: true
+      }
     });
   }
 
@@ -38,7 +35,7 @@ class UserModel {
     }
   }
 
-  async updateUser(id: string, newInfo: NewInfo): Promise<User> {
+  async updateUser(id: string, newInfo: Partial<NewUser>): Promise<User> {
     try {
       return await this.repo.update({
         where: { id: id },
