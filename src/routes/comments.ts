@@ -1,9 +1,10 @@
 import { Router } from "express";
 import passport from "passport";
+import { authenticateJwt } from "../auth/passport";
 
 const router = Router()
 
-router.use(passport.authenticate("jwt", { session: false }));
+router.use(authenticateJwt);
 router.put("/:id", () => {});
 router.delete("/:id", () => {});
 

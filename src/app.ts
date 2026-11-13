@@ -3,18 +3,21 @@ import routers from "./routes/index"
 import cors from "cors"
 import path from "node:path";
 import "@/src/auth/passport"
+import { strategy as JwtStrategy } from "@/src/auth/passport";
+import passport from "passport";
 
 const app = express();
 
-app.use(cors())
+passport.use(JwtStrategy);
 
+app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(import.meta.dirname, "public")));
 
 app.use("/users", routers.usersRouter)
-app.use("/posts")
-app.use("/comments", routers.usersRouter)
+app.use("/posts", routers.postsRouter)
+app.use("/comments", routers.commentsRouter)
 
 const PORT = 3000;
 app.listen(PORT, (error) => {
