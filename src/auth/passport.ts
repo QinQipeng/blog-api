@@ -22,18 +22,11 @@ const opts = {
 
 const strategy = new JwtStrategy(
   opts, async (req, payload: { [key: string]: string }, done: Function) => {
-    const user = await UserModel.getUserByAttrs({ id: payload.sub });
     try {
-      if (user) {
-        const isValid = await bcrypt.compare(req.body.password, user.password);
-        return isValid
-          ? done(null, user)
-          : done(null, false, { message: "Invalid Username, Email or Password" });
-      } else {
-        return done(null, false, { message: "Unauthorized access" });
-      }
+      const user = await UserModel.getUserByAttrs({ id: payload.sub });
+      return user ? done(null, user) : done(null, false, { message: "Invalid Username, Email or Password" });
     } catch (err) {
-      done(err, null);
+      return done(err, null);
     }
   },
 );
@@ -51,7 +44,6 @@ const authenticateJwt = (req: Request, res: Response, next: NextFunction) => {
     return next();
   })(req, res, next);
 }
-
 
 export {
   strategy,
