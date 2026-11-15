@@ -17,7 +17,7 @@ class PostModel {
     if (!id) return null;
     return await this.repo.findUnique({
       where: { id: id },
-      include: { comments: true },
+      include: { comments: true }
     });
   }
 
