@@ -30,3 +30,16 @@ Tests for the following functionalities:
   * [X]  Prohibiting changing to an email or username already in use
 * [X]  Deleting own account
   * [X]  Deleting own account is prohibited
+
+* Append: It was decided that the password verification logic should be lifted to the /login route controller; previously it turned out that passport jwt strategy should only deal with deserialization from jwt payload, no more than that.
+
+### (2026/11/16)
+
+Scribbled an initial implementation for the post controllers corresponding to each endpoint route. The following functionalities are yet to check:
+
+* [ ]  User can get all posts or filter by title
+* [ ]  User can inspect a particular post to see all of its content (description, comments, etc)
+* [ ]  User can create a post that is initial in draft status
+* [ ]  User can choose to publish a draft post later on
+* [ ]  User can modify the content of their own posts (title, description), but not others.
+* [ ]  User can delete their own posts regardless of the post status, but not others.
