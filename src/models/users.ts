@@ -31,30 +31,29 @@ class UserModel {
         },
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      throw new Error("Database Error");
     }
   }
 
-  async updateUser(id: string, newInfo: Partial<NewUser>): Promise<User> {
+  async updateUser(attr: { username: string } | { id: string }, newInfo: Partial<NewUser>): Promise<User> {
     try {
       return await this.repo.update({
-        where: { id: id },
-        data: {
-          ...newInfo,
-        },
+        where: attr,
+        data: newInfo,
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err)
+      throw new Error("Database Error");
     }
   }
 
-  async deleteUser(id: string): Promise<User> {
+  async deleteUser(attr: { username: string } | { id: string }): Promise<User> {
     try {
       return await this.repo.delete({
-        where: { id: id },
+        where: attr,
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      throw new Error("Database Error");
     }
   }
 }

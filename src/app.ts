@@ -15,7 +15,7 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(import.meta.dirname, "public")));
 
-app.use("/users", routers.usersRouter)
+app.use("/", routers.usersRouter)
 app.use("/posts", routers.postsRouter)
 app.use("/comments", routers.commentsRouter)
 
@@ -28,5 +28,5 @@ app.listen(PORT, (error) => {
 
 app.use((err: Error, req: Request, res: Response, next: NextFunction) =>{
   console.error(err)
-  res.status(500).json({ success: false, msg: err.message})
+  res.status(500).json({ success: false, msg: err.message })
 })
