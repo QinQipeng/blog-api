@@ -16,6 +16,7 @@ class PostModel {
   async getPostById(id: string): Promise<Post | null> {
     return await this.repo.findUnique({
       where: { id: id },
+      include: { comments: true }
     });
   }
 
