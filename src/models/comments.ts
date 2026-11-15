@@ -38,7 +38,8 @@ class CommentModel {
         },
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err);
+      throw new Error("Database Error");
     }
   }
 
@@ -49,7 +50,8 @@ class CommentModel {
         data: { newComment },
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err);
+      throw new Error("Database Error");
     }
   }
 
@@ -59,7 +61,8 @@ class CommentModel {
         where: { senderId_postId: { senderId, postId } },
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err);
+      throw new Error("Database Error");
     }
   }
 }

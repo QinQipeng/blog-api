@@ -31,6 +31,7 @@ class UserModel {
         },
       });
     } catch (err: DatabaseError | Error | unknown) {
+      console.error(err);
       throw new Error("Database Error");
     }
   }
@@ -42,7 +43,7 @@ class UserModel {
         data: newInfo,
       });
     } catch (err: DatabaseError | Error | unknown) {
-      console.error(err)
+      console.error(err);
       throw new Error("Database Error");
     }
   }
@@ -53,6 +54,7 @@ class UserModel {
         where: attr,
       });
     } catch (err: DatabaseError | Error | unknown) {
+      console.error(err);
       throw new Error("Database Error");
     }
   }

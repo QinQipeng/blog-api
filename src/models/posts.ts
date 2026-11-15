@@ -35,7 +35,8 @@ class PostModel {
         },
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err);
+      throw new Error("Database Error");
     }
   }
 
@@ -48,7 +49,8 @@ class PostModel {
         }
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err);
+      throw new Error("Database Error");
     }
   }
 
@@ -61,7 +63,8 @@ class PostModel {
         },
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err);
+      throw new Error("Database Error");
     }
   }
 
@@ -71,7 +74,8 @@ class PostModel {
         where: { id: id },
       });
     } catch (err: DatabaseError | Error | unknown) {
-      throw new Error(String(err));
+      console.error(err);
+      throw new Error("Database Error");
     }
   }
 }
