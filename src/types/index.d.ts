@@ -3,7 +3,7 @@ import { Request } from 'express';
 
 declare global {
   namespace Express {
-    interface User extends Partial<UserModel>{};
+    interface User extends UserModel{};
   }
 }
 

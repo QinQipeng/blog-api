@@ -4,7 +4,7 @@ import { Post } from "@/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
 import { DatabaseError } from "pg";
 
-type NewPost = Pick<Post, "title" | "content">;
+type NewPost = Pick<Post, "title" | "description">;
 
 class PostModel {
   private readonly repo: typeof prisma.post;
@@ -14,15 +14,21 @@ class PostModel {
   }
 
   async getPostById(id: string): Promise<Post | null> {
+    if (!id) return null;
     return await this.repo.findUnique({
       where: { id: id },
+      include: { comments: true },
     });
   }
 
   async getPublishedPosts(title?: string) {
     return await this.repo.findMany({
-      where: { title: title ?? Prisma.skip, status: "Published" }
-    })
+      where: {
+        title: title ? { contains: title, mode: "insensitive" } : Prisma.skip,
+        status: "Published",
+      },
+      omit: { description: true }
+    });
   }
 
   async createPost(publisherId: string, post: NewPost): Promise<Post> {
@@ -40,26 +46,12 @@ class PostModel {
     }
   }
 
-  async publishPost(id: string) {
+  async publishPost(id: string): Promise<Post> {
     try {
       return await this.repo.update({
-        where: {id: id},
+        where: { id: id },
         data: {
-          status: "Published"
-        }
-      });
-    } catch (err: DatabaseError | Error | unknown) {
-      console.error(err);
-      throw new Error("Database Error");
-    }
-  }
-
-  async editPost(id: string, post: Partial<NewPost>) {
-    try {
-      return await this.repo.update({
-        where: { id: id},
-        data: {
-          ...post,
+          status: "Published",
         },
       });
     } catch (err: DatabaseError | Error | unknown) {
@@ -68,7 +60,19 @@ class PostModel {
     }
   }
 
-  async deletePost(id: string) {
+  async editPost(id: string, post: Partial<NewPost>): Promise<Post> {
+    try {
+      return await this.repo.update({
+        where: { id: id },
+        data: post,
+      });
+    } catch (err: DatabaseError | Error | unknown) {
+      console.error(err);
+      throw new Error("Database Error");
+    }
+  }
+
+  async deletePost(id: string): Promise<Post> {
     try {
       return await this.repo.delete({
         where: { id: id },
