@@ -27,7 +27,7 @@ class PostModel {
         title: title ? { contains: title, mode: "insensitive" } : Prisma.skip,
         status: "Published",
       },
-      omit: { description: true }
+      select: { id: true, title: true }
     });
   }
 

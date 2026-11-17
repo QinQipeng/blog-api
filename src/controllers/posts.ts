@@ -61,13 +61,17 @@ const checkOwnership: RequestHandler[] = [
   ...checkPostExists,
   async (req: Request, res: Response, next: NextFunction) => {
     const id = req.user?.id;
-    if (id !== res.locals.currPost)
-      return res
-        .status(403)
-        .json({
-          success: false,
-          msg: "Action Denied: modifying the post of a different account",
-        });
+    if (id !== res.locals.currPost.publisherId) {
+      if (res.locals.currPost.status !== "Published")
+        return res
+          .status(404)
+          .json({ success: false, msg: "Post does not exist" });
+
+      return res.status(403).json({
+        success: false,
+        msg: "You are not authorized to temper a post you do not own.",
+      });
+    }
     next();
   },
 ];
@@ -77,7 +81,7 @@ const publicPostsGet: RequestHandler[] = [
   async (req: Request, res: Response, next: NextFunction) => {
     const { title } = matchedData(req);
     try {
-      const posts = PostModel.getPublishedPosts(title);
+      const posts = await PostModel.getPublishedPosts(title);
       return res.json({ success: true, posts: posts });
     } catch (err) {
       next(err)
@@ -87,11 +91,17 @@ const publicPostsGet: RequestHandler[] = [
 
 const postDetailInfoGet: RequestHandler[] = [
   ...checkPostExists,
+  async (req: Request, res: Response, next: NextFunction) => {
+    const post = res.locals.currPost;
+    if (post.publisherId !== req.user?.id && post.status !== "Published")
+      return res.status(404).json({ success: false, msg: "Post does not exist" });
+    next();
+  },
   (req: Request, res: Response) => {
-    const result = res.locals.currPost
+    const result = res.locals.currPost;
     return res.json({ success: true, post: result });
-  }
-]
+  },
+];
 
 const createNewDraftPost: RequestHandler[] = [
   ...validateNewPost,
@@ -110,7 +120,9 @@ const createNewDraftPost: RequestHandler[] = [
 const publishDraftPut: RequestHandler[] = [
   ...checkOwnership,
   async (req: Request, res: Response) => {
-    const { id } = res.locals.currPost;
+    const { id, status } = res.locals.currPost;
+    if (status === "Published")
+      return res.status(204).json({ msg: "This post is already in public" })
     const publishedPost = await PostModel.publishPost(id);
     return res.json({ success: true, published: publishedPost });
   }
@@ -122,8 +134,8 @@ const editPostPut: RequestHandler[] = [
   handleValidation,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { id, ...data } = matchedData(req);
-      const updatedPost = PostModel.editPost(id, data);
+      const { "":_igorened, id, ...data } = matchedData(req);
+      const updatedPost = await PostModel.editPost(id, data);
       return res.json({ success: true, updated: updatedPost })
     } catch (err) {
       next(err)
@@ -136,8 +148,8 @@ const postDelete: RequestHandler[] = [
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = matchedData(req);
-      const deletedPost = PostModel.deletePost(id);
-      return res.json({ success: true, deleted: deletedPost })
+      const deletedPost = await PostModel.deletePost(id);
+      return res.status(204).json({ success: true, deleted: deletedPost })
     } catch (err) {
       next(err)
     }

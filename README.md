@@ -37,9 +37,10 @@ Tests for the following functionalities:
 
 Scribbled an initial implementation for the post controllers corresponding to each endpoint route. The following functionalities are yet to check:
 
-* [ ]  User can get all posts or filter by title.
-* [ ]  User can inspect a particular post to see all of its content (description, comments, etc).
-* [ ]  User can create a post that is initial in draft status.
-* [ ]  User can choose to publish a draft post later on.
-* [ ]  User can modify the content of their own posts (title, description), but not others.
-* [ ]  User can delete their own posts regardless of the post status, but not others.
+* [X]  User can get all posts or filter by title.
+* [X]  User can inspect a particular post to see all of its content (description, comments, etc).
+* [X]  User can create a post that is initial in draft status.
+* [X]  User can choose to publish a draft post later on.
+* [X]  A draft post can only be viewed by its owner, should not be accessible by others
+* [X]  User can modify the content of their own posts (title, description), but not others.
+* [X]  User can delete their own posts regardless of the post status, but not others.
