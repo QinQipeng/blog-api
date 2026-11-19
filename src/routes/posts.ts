@@ -1,18 +1,19 @@
 import { Router } from "express";
 import { authenticateJwt } from "../auth/passport";
-import controller from "@/src/controllers/posts"
+import postCtrl from "@/src/controllers/posts"
+import commentCtrl from "@/src/controllers/comments"
 
 const router = Router();
 
-router.get("/", controller.publicPostsGet);
-router.get("/:id", controller.postDetailInfoGet);
+router.get("/", postCtrl.publicPostsGet);
+router.get("/:id", postCtrl.postDetailInfoGet);
 
 router.use(authenticateJwt);
-router.post("/", controller.createNewDraftPost);
+router.post("/", postCtrl.createNewDraftPost);
 router.route("/:id")
-  .post(() => {})   // Posting new comment on to this route
-  .put(controller.editPostPut)    // Editing an existing post
-  .delete(controller.postDelete);
-router.put("/:id/publish", controller.publishDraftPut)
+  .post(commentCtrl.addNewCommentPost)   // Posting new comment on to this route
+  .put(postCtrl.editPostPut)    // Editing an existing post
+  .delete(postCtrl.postDelete);
+router.put("/:id/publish", postCtrl.publishDraftPut)
 
 export default router;

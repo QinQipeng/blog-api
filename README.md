@@ -44,3 +44,11 @@ Scribbled an initial implementation for the post controllers corresponding to ea
 * [X]  A draft post can only be viewed by its owner, should not be accessible by others
 * [X]  User can modify the content of their own posts (title, description), but not others.
 * [X]  User can delete their own posts regardless of the post status, but not others.
+
+### (2026/11/18)
+
+Implementing initial controllers for comment routes. Their behavior are expected as followings:
+
+* [X]  An authenticated user should be able to comment on any post that is in public.
+* [X]  A user can only edit their own comments
+* [X]  A user can delete their own comments or those under their posts

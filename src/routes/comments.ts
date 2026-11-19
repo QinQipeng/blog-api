@@ -1,11 +1,11 @@
 import { Router } from "express";
-import passport from "passport";
+import controller from "@/src/controllers/comments"
 import { authenticateJwt } from "../auth/passport";
 
 const router = Router()
 
 router.use(authenticateJwt);
-router.put("/:id", () => {});
-router.delete("/:id", () => {});
+router.put("/:id", controller.editCommentPost);
+router.delete("/:id", controller.delCommentDelete);
 
 export default router;
