@@ -1,80 +1,7 @@
 import type { RequestHandler, Request, Response, NextFunction } from "express";
 import PostModel from "../models/posts"
-import { Post } from "@/generated/prisma/client"
-import { body, matchedData, param, query, validationResult, CustomValidator } from "express-validator";
-
-const handleValidation: RequestHandler = (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    console.error(errors.array());
-    res.status(400).json({ 
-      success: false, 
-      msg: errors.array().map((err) => err.msg)
-    });
-    return;
-  }
-  next();
-};
-
-const validateNewPost: RequestHandler[] = [
-  body().notEmpty().withMessage("Absence of body when creating new post"),
-  body("title")
-    .isLength({ min: 2, max: 50 })
-    .withMessage("The length of title must restrict between 2 and 50")
-    .trim(),
-  body("description")
-    .exists()
-    .withMessage("Absence of Description attribute in request body")
-    .trim(),
-  handleValidation
-];
-
-const validatePostUpdate = [
-  body().notEmpty().withMessage("Absence of body when creating new post"),
-  body("title").optional({values: "falsy"})
-    .isLength({ min: 2, max: 50 })
-    .withMessage("The length of title must restrict between 2 and 50")
-    .trim(),
-  body("description").optional({values: "undefined"}).trim(),
-  handleValidation
-]
-
-const checkPostExists: RequestHandler[] = [
-  param("id").isUUID().withMessage("Invalid id format for requested post"),
-  handleValidation,
-  async (req: Request, res: Response, next: NextFunction) => {
-    const { id } = matchedData(req);
-    const post = await PostModel.getPostById(id);
-    if (!(id && post)) {
-      return res.status(404).json({ success: false, msg: "Post does not exist" });
-    }
-    res.locals.currPost = post as Post
-    next()
-  }
-]
-
-const checkOwnership: RequestHandler[] = [
-  ...checkPostExists,
-  async (req: Request, res: Response, next: NextFunction) => {
-    const id = req.user?.id;
-    if (id !== res.locals.currPost.publisherId) {
-      if (res.locals.currPost.status !== "Published")
-        return res
-          .status(404)
-          .json({ success: false, msg: "Post does not exist" });
-
-      return res.status(403).json({
-        success: false,
-        msg: "You are not authorized to temper a post you do not own.",
-      });
-    }
-    next();
-  },
-];
+import { matchedData, query } from "express-validator";
+import { checkPostExists, checkPostOwnership, handleValidation, validateNewPost, validatePostUpdate } from "../lib/validators";
 
 const publicPostsGet: RequestHandler[] = [
   query("title").optional().escape(),
@@ -90,21 +17,15 @@ const publicPostsGet: RequestHandler[] = [
 ];
 
 const postDetailInfoGet: RequestHandler[] = [
-  ...checkPostExists,
-  async (req: Request, res: Response, next: NextFunction) => {
-    const post = res.locals.currPost;
-    if (post.publisherId !== req.user?.id && post.status !== "Published")
-      return res.status(404).json({ success: false, msg: "Post does not exist" });
-    next();
-  },
+  checkPostExists,
   (req: Request, res: Response) => {
     const result = res.locals.currPost;
     return res.json({ success: true, post: result });
   },
-];
+].flat();
 
 const createNewDraftPost: RequestHandler[] = [
-  ...validateNewPost,
+  validateNewPost,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const publisherId = req.user?.id as string
@@ -115,10 +36,10 @@ const createNewDraftPost: RequestHandler[] = [
       next(err)
     }
   }
-]
+].flat();
 
 const publishDraftPut: RequestHandler[] = [
-  ...checkOwnership,
+  checkPostOwnership,
   async (req: Request, res: Response) => {
     const { id, status } = res.locals.currPost;
     if (status === "Published")
@@ -126,11 +47,11 @@ const publishDraftPut: RequestHandler[] = [
     const publishedPost = await PostModel.publishPost(id);
     return res.json({ success: true, published: publishedPost });
   }
-]
+].flat();
 
 const editPostPut: RequestHandler[] = [
-  ...checkOwnership,
-  ...validatePostUpdate,
+  checkPostOwnership,
+  validatePostUpdate,
   handleValidation,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -141,10 +62,10 @@ const editPostPut: RequestHandler[] = [
       next(err)
     }
   }
-]
+].flat();
 
 const postDelete: RequestHandler[] = [
-  ...checkOwnership,
+  checkPostOwnership,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = matchedData(req);
@@ -154,7 +75,7 @@ const postDelete: RequestHandler[] = [
       next(err)
     }
   }
-]
+].flat();
 
 export default {
   publicPostsGet,
