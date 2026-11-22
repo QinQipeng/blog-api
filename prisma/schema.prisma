@@ -1,6 +1,6 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider        = "prisma-client"
+  output          = "../generated/prisma"
   previewFeatures = ["strictUndefinedChecks"]
 }
 
@@ -22,11 +22,11 @@ model User {
 model Post {
   id          String    @id @default(uuid()) @db.Uuid
   title       String
-  content     String
   status      Status    @default(Unknown)
   publisherId String    @map("publisher_id") @db.Uuid
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  description String
   comments    Comment[]
   publisher   User      @relation(fields: [publisherId], references: [id])
 }
@@ -37,10 +37,11 @@ model Comment {
   postId    String   @map("post_id") @db.Uuid
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id        String   @id @default(uuid()) @db.Uuid
   post      Post     @relation(fields: [postId], references: [id])
   sender    User     @relation(fields: [senderId], references: [id])
 
-  @@unique([senderId, postId])
+  @@index([senderId, postId])
 }
 
 enum Status {

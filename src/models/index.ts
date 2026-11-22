@@ -1,12 +1,9 @@
-class Index {
-  initMsg: string
-  constructor() {
-    this.initMsg = "Hello World"
-  }
+import CommentModel from "./comments"
+import PostModel from "./posts"
+import UserModel from "./users"
 
-  greeting() {
-    return Promise.resolve(this.initMsg)
-  }
+export {
+  CommentModel,
+  PostModel,
+  UserModel
 }
-
-export default new Index()

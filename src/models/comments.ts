@@ -10,9 +10,9 @@ class CommentModel {
     this.repo = prisma.comment
   }
 
-  async getCommentByIds(postId: string, senderId: string): Promise<Comment | null> {
+  async getCommentById(id: string): Promise<Comment | null> {
     return await this.repo.findUnique({
-      where: { senderId_postId: { senderId, postId } }
+      where: { id: id }
     })
   }
 
@@ -43,11 +43,11 @@ class CommentModel {
     }
   }
 
-  async editComment(postId: string, senderId: string, newComment: string) {
+  async editComment(id: string, newComment: string) {
     try {
       return await this.repo.update({
-        where: { senderId_postId: { senderId, postId } },
-        data: { newComment },
+        where: { id: id },
+        data: { content: newComment },
       });
     } catch (err: DatabaseError | Error | unknown) {
       console.error(err);
@@ -55,10 +55,10 @@ class CommentModel {
     }
   }
 
-  async deleteComment(postId: string, senderId: string) {
+  async deleteComment(id: string) {
     try {
       return await this.repo.delete({
-        where: { senderId_postId: { senderId, postId } },
+        where: { id: id },
       });
     } catch (err: DatabaseError | Error | unknown) {
       console.error(err);
@@ -66,3 +66,5 @@ class CommentModel {
     }
   }
 }
+
+export default new CommentModel();
