@@ -25,6 +25,9 @@ export const VALIDATION_MESSAGES = {
     "Password must be at least 8 characters, with one uppercase letter, one number, and one special character.",
   identifierFormat:
     "Identifier must be a valid UUID",
+  validateAgeLimit: "Your age must be a valid integer between 15 and 100",
+  validateGender: "A valid gender option is either male, female, or unknown if prefer not to disclose",
+  validatePhoneNumber: "Must be a valid HK or mainland phone number",
   ownershipDenied: "You are not authorized to modify or delete this ",
   reqBodyAbsence: "Request body must exist when creating / updating ",
   postAttrAbsence: ' does not exist in the request body.',
@@ -95,6 +98,9 @@ export const validateRegister = [
       }
       return true;
     }),
+  body("age").isInt({ min: 15, max: 100 }).withMessage(VALIDATION_MESSAGES.validateAgeLimit).toInt(),
+  body("gender").trim().toLowerCase().isIn(['male', 'female', 'unknown']).withMessage(VALIDATION_MESSAGES.validateGender).customSanitizer((gender: string) => gender.slice(0, 1).toUpperCase() + gender.slice(1)),
+  body("phone").trim().isMobilePhone(["zh-HK", "zh-CN"]).withMessage(VALIDATION_MESSAGES.validatePhoneNumber),
   body("password")
     .isStrongPassword({
       minLength: 8,
@@ -134,7 +140,7 @@ export const validateAccountOwnerhip = [
   ),
 ];
 
-export const hashPassword = body("password").customSanitizer(async (pwd) => {
+export const hashPassword = body("password").optional({ values: "falsy" }).customSanitizer(async (pwd) => {
   return await bcrypt.hash(pwd, 10);
 });
 

@@ -45,16 +45,20 @@ const registerPost: RequestHandler[] = [
     req: Request<
       any,
       any,
-      { email: string; username: string; password: string }
+      { username: string; email: string;  age: number; gender: string, phone: number; password: string }
     >,
     res: Response,
     next: NextFunction,
   ) => {
     const registerInfo = matchedData(req);
     const newUser = await UserModel.createUser({
-      email: registerInfo.email,
       username: registerInfo.username,
+      email: registerInfo.email,
+      age: registerInfo.age,
+      phone: registerInfo.phone,
+      gender: registerInfo.gender,
       password: registerInfo.password,
+
     });
 
     const jwt = issueJwt(newUser);
