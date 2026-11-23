@@ -2,7 +2,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { generateKeyPairSync } from "node:crypto";
 import path from "node:path";
-process.loadEnvFile()
+import 'dotenv/config';
 
 const ROOT_DIR = process.env.KEYS_DIR ?? "cryptoKeys"
 

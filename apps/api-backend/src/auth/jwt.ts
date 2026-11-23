@@ -2,8 +2,8 @@ import { User } from "@/generated/prisma/client";
 import jwt from "jsonwebtoken";
 import fs from "node:fs/promises";
 import path from "node:path";
+import 'dotenv/config';
 
-process.loadEnvFile();
 const KEYS_DIR = process.env.KEYS_DIR ?? "./cryptoKeys";
 const pathToKey = path.join("./", KEYS_DIR, "id_rsa_priv.pem");
 const PRIV_KEY = await fs.readFile(pathToKey, "utf8");

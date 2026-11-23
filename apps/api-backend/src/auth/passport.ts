@@ -7,8 +7,8 @@ import fs from "node:fs/promises";
 import UserModel from "../models/users";
 import path from "node:path";
 import { User } from "@/generated/prisma/client";
+import 'dotenv/config';
 
-process.loadEnvFile();
 const KEYS_DIR = process.env.KEYS_DIR ?? "./cryptoKeys";
 const pathToKey = path.join("./", KEYS_DIR, "id_rsa_pub.pem");
 const PUB_KEY = await fs.readFile(pathToKey, "utf8");

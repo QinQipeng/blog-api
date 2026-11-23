@@ -138,4 +138,8 @@ dist
 /generated/prisma
 /generated
 
-/cryptoKeys
+./apps/api-backend/cryptoKeys
+./apps/api-backend/generated/prisma
+./apps/api-backend/generated
+/apps/api-backend/cryptoKeys
+/apps/api-backend/generated
