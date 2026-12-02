@@ -310,7 +310,7 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  apps/blogs:
+  apps/author:
     dependencies:
       next:
         specifier: 16.4.6
@@ -350,7 +350,7 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  apps/user:
+  apps/reader:
     dependencies:
       next:
         specifier: 16.4.6
