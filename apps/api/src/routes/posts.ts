@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { authenticateJwt } from "../auth/passport";
-import postCtrl from "@/src/controllers/posts"
-import commentCtrl from "@/src/controllers/comments"
+import postCtrl from "@/api/src/controllers/posts"
+import commentCtrl from "@/api/src/controllers/comments"
 
 const router = Router();
 

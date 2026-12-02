@@ -1,5 +1,5 @@
-import { Comment } from "@/generated/prisma/client";
-import { prisma } from "@/src/lib/prisma";
+import { Comment } from "@/api/generated/prisma/client";
+import { prisma } from "@/api/src/lib/prisma";
 import { DatabaseError } from "pg";
 
 

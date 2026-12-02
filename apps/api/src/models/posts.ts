@@ -1,7 +1,7 @@
 
-import { Prisma } from "@/generated/prisma/client";
-import { Post } from "@/generated/prisma/client";
-import { prisma } from "@/src/lib/prisma";
+import { Prisma } from "@/api/generated/prisma/client";
+import { Post } from "@/api/generated/prisma/client";
+import { prisma } from "@/api/src/lib/prisma";
 import { DatabaseError } from "pg";
 
 type NewPost = Pick<Post, "title" | "description">;

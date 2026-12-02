@@ -1,7 +1,7 @@
 import type { RequestHandler, Request, Response, NextFunction } from "express";
 import UserModel from "../models/users";
 import { issueJwt } from "../auth/jwt";
-import { User } from "@/generated/prisma/client";
+import { User } from "@/api/generated/prisma/client";
 import { matchedData } from "express-validator";
 import bcrypt from "bcryptjs";
 import { validateLogin, handleValidation, validateRegister, hashPassword, validateParams, validateAccountOwnerhip, validateInfoUpdate } from "../lib/validators";

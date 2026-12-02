@@ -1,4 +1,4 @@
-import { User } from "@/generated/prisma/client";
+import { User } from "@/api/generated/prisma/client";
 import jwt from "jsonwebtoken";
 import fs from "node:fs/promises";
 import path from "node:path";

@@ -5,9 +5,6 @@
     "rootDir": "./",
     "sourceRoot": "./src",
     "sourceMap": true,
-    "declaration": true,
-    "allowImportingTsExtensions": true,
-    "emitDeclarationOnly": true,
     // Prisma ORM options
     "module": "ESNext",
     "moduleResolution": "bundler",
@@ -16,7 +13,7 @@
     // Type Roots
     "typeRoots": ["./node_modules/@types", "./src/types"],
     "paths": {
-      "@/*": ["./*"]
+      "@/api/*": ["./*"]
     }
 
   },

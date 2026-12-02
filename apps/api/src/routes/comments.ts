@@ -1,5 +1,5 @@
 import { Router } from "express";
-import controller from "@/src/controllers/comments"
+import controller from "@/api/src/controllers/comments"
 import { authenticateJwt } from "../auth/passport";
 
 const router = Router()

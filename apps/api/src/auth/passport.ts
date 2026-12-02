@@ -6,7 +6,7 @@ import { type Request, Response, NextFunction } from "express";
 import fs from "node:fs/promises";
 import UserModel from "../models/users";
 import path from "node:path";
-import { User } from "@/generated/prisma/client";
+import { User } from "@/api/generated/prisma/client";
 import 'dotenv/config';
 
 const KEYS_DIR = process.env.KEYS_DIR ?? "./cryptoKeys";

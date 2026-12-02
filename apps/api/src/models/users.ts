@@ -1,6 +1,6 @@
-import { User } from "@/generated/prisma/client";
+import { User } from "@/api/generated/prisma/client";
 import { DatabaseError } from "pg";
-import { prisma } from "@/src/lib/prisma";
+import { prisma } from "@/api/src/lib/prisma";
 
 type NewUser = Omit<User, "id" | "createdAt" | "updatedAt">;
 

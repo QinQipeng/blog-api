@@ -1,9 +1,11 @@
+import 'dotenv/config';
+
 import express, { type Request, Response, NextFunction} from "express";
 import routers from "./routes/index"
 import cors from "cors"
 import path from "node:path";
-import "@/src/auth/passport"
-import { strategy as JwtStrategy } from "@/src/auth/passport";
+import "@/api/src/auth/passport"
+import { strategy as JwtStrategy } from "@/api/src/auth/passport";
 import passport from "passport";
 
 const app = express();
@@ -19,10 +21,9 @@ app.use("/", routers.usersRouter)
 app.use("/posts", routers.postsRouter)
 app.use("/comments", routers.commentsRouter)
 
-const PORT = 3000;
+const PORT = process.env.API_PORT;
 app.listen(PORT, (error) => {
     if (error) throw error;
-
     console.log(`Blog API - listening on port ${PORT}!`);
 })
 

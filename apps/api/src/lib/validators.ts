@@ -9,7 +9,7 @@ import {
 import { CommentModel, PostModel, UserModel } from "../models";
 import bcrypt from "bcryptjs";
 import type { RequestHandler, Request, Response, NextFunction } from "express";
-import { Comment, Post } from "@/generated/prisma/client";
+import { Comment, Post } from "@/api/generated/prisma/client";
 
 export const VALIDATION_MESSAGES = {
   loginIdentifier: "Must be a valid email or a 3-20 character username",
