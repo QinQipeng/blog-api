@@ -1,6 +1,23 @@
 import Image from "next/image";
+import Button from "@blog-api/ui/button";
 
 export default function Home() {
+  async function handleClick() {
+    "use server";
+    
+    if (process.env.API_URL === undefined) {
+      alert("Warning: API url not defined!")
+      return
+    }
+    const res = await fetch(`${process.env.API_URL}/test?site=Reader` as string, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  }
+
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
@@ -38,6 +55,7 @@ export default function Home() {
             center.
           </p>
         </div>
+        <Button handleClick={handleClick} ></Button>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"

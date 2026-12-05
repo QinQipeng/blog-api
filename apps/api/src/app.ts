@@ -9,6 +9,10 @@ import { strategy as JwtStrategy } from "@/api/src/auth/passport";
 import passport from "passport";
 
 const app = express();
+app.get("/test", (req: Request<any, any, any, { site: string }>, res: Response) => {
+  console.log(`Received call from the ${req.query.site} frontend`)
+  res.json({ success: true, msg: "Connection successful from the blog api"})
+})
 
 passport.use(JwtStrategy);
 
@@ -20,6 +24,7 @@ app.use(express.static(path.join(import.meta.dirname, "public")));
 app.use("/", routers.usersRouter)
 app.use("/posts", routers.postsRouter)
 app.use("/comments", routers.commentsRouter)
+
 
 const PORT = process.env.API_PORT;
 app.listen(PORT, (error) => {

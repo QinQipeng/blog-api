@@ -1,0 +1,25 @@
+{
+  "name": "@blog-api/ui",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "exports": {
+    ".": "./src",
+    "./button": "./src/button.tsx"
+  }, 
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^7",
+    "tailwindcss": "4.3.3"
+  }
+}
