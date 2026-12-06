@@ -135,11 +135,6 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-/generated/prisma
-/generated
-
-./apps/api-backend/cryptoKeys
-./apps/api-backend/generated/prisma
-./apps/api-backend/generated
-/apps/api-backend/cryptoKeys
-/apps/api-backend/generated
+/apps/api/cryptoKeys
+/apps/api/generated
+/apps/api/generated/prisma
