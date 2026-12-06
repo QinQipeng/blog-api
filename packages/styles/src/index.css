@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "@blog-api/ui";
+@source "../node_modules/@repo/ui/src";
 
 :root {
   --background: #ffffff;

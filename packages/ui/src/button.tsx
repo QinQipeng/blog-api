@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react";
+import "@blog-api/styles";
 
 export default function button({ handleClick } : { handleClick: () => Promise<{ success: boolean}> }) {
   const [ isConnected, setConnected ] = useState(false);

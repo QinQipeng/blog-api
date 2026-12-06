@@ -312,6 +312,9 @@ importers:
 
   apps/author:
     dependencies:
+      '@blog-api/styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
       '@blog-api/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -358,6 +361,9 @@ importers:
 
   apps/reader:
     dependencies:
+      '@blog-api/styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
       '@blog-api/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -402,8 +408,27 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/styles:
+    dependencies:
+      '@blog-api/ui':
+        specifier: workspace:*
+        version: link:../ui
+      tailwindcss:
+        specifier: 4.3.3
+        version: 4.3.3
+    devDependencies:
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
   packages/ui:
     dependencies:
+      '@blog-api/styles':
+        specifier: workspace:*
+        version: link:../styles
       next:
         specifier: ^16
         version: 16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.6)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
