@@ -1,8 +1,10 @@
 import Image from "next/image";
 import 'dotenv/config';
 import Button from "@blog-api/ui/button"
+import { redirect } from "next/navigation";
 
 export default function Home() {
+  redirect("/login")
   console.log(process.env.API_URL)
 
   async function handleClick() {

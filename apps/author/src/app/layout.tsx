@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "@blog-api/styles";
+import "./globals.css"
 
 const inter = Inter({
   variable: "--font-inter",
