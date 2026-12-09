@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { InputSection, logFormInput } from "../login/page";
-
 import { type ReactNode } from "react";
 
 function InputGroup({ children }: { children: ReactNode }) {
