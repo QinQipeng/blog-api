@@ -26,7 +26,7 @@ function issueJwt(user: User) {
     });
 
     return {
-      token: "Bearer " + signedToken,
+      token: signedToken,
       expires: expiresIn,
     };
   } catch (err: Error | any) {

@@ -49,7 +49,7 @@ export const handleValidation: RequestHandler = (
     console.error(errors.array());
     return res.status(400).json({ 
       success: false, 
-      msg: errors.array().map((err) => err.msg) 
+      msg: errors.array().map((err) => err.msg as string) 
     });
   }
   next();
