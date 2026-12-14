@@ -32,8 +32,7 @@ const loginPost: RequestHandler[] = [
     }
   },
   async (req: Request, res: Response) => {
-    const tokenObject = issueJwt(req.user as User);
-    res.status(200).json({ success: true, user: req.user, ...tokenObject });
+    res.status(200).json({ success: true, token: issueJwt(req.user as User) });
   },
 ].flat();
 
@@ -61,8 +60,7 @@ const registerPost: RequestHandler[] = [
 
     });
 
-    const jwt = issueJwt(newUser);
-    res.json({ success: true, user: newUser, ...jwt });
+    res.status(200).json({ success: true, token: issueJwt(newUser) });
   },
 ].flat();
 
@@ -77,11 +75,11 @@ const getUserInfoGet: RequestHandler[] = [
     try {
       const { identifier } = matchedData(req);
       const attr = validator.isUUID(identifier) ? { id: identifier } : { username: identifier };
-      const result = await UserModel.getUserByAttrs(attr);
-      if (!result) {
+      const { password, ...user } = (await UserModel.getUserByAttrs(attr)) as User;
+      if (!user) {
         return res.status(404).json({ success: false, msg: "User not found" });
       }
-      return res.json({ success: true, user: result });
+      return res.json({ success: true, user });
     } catch (err) {
       next(err);
     }
@@ -106,7 +104,7 @@ const updateInfoPost: RequestHandler[] = [
     const { "":_ignored, identifier, ...newInfo } = matchedData(req);
     const attr = validator.isUUID(identifier) ? { id: identifier } : { username: identifier };
     try {
-      const newUserInfo = await UserModel.updateUser(attr, newInfo);
+      const { password, ...newUserInfo} = await UserModel.updateUser(attr, newInfo);
       return res.json({ success: true, user: newUserInfo });
     } catch (err) {
       next(err);

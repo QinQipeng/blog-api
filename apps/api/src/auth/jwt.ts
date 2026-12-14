@@ -25,10 +25,7 @@ function issueJwt(user: User) {
       algorithm: "RS256",
     });
 
-    return {
-      token: signedToken,
-      expires: expiresIn,
-    };
+    return signedToken;
   } catch (err: Error | any) {
     throw new Error(err.message);
   }
