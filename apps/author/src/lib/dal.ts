@@ -1,28 +1,12 @@
-// "use cache"
 import 'server-only'
-
-import { cache } from 'react'
-import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { decrypt } from './session'
-import { JWTPayload } from "jose"
+import { getSession } from './session'
 import "dotenv/config";
 
-export const verifySession = cache(async () => {
-  const token = (await cookies()).get('access_token')?.value
-  const payload = await decrypt(token);
-  const { sub: userId } = (payload as JWTPayload);
-
-  if (!userId) {
-    redirect('/login')
-  }
-
-  return { isAuth: true, userId: userId, jtwToken: token }
-})
-
-export const getUser = cache(async () => {
-  const { isAuth, userId, jtwToken} = await verifySession()
-  if (!isAuth) return null
+export async function getCurrentUser() {
+  'use cache: private'
+  const { isAuth, userId, jtwToken} = await getSession()
+  if (!isAuth) redirect("/login");
 
   try {
     const data = await fetch(`${process.env.API_URL}/user/${userId}`, {
@@ -34,9 +18,12 @@ export const getUser = cache(async () => {
       cache: "no-store"
     })
 
-    return (await data.json())
+    const user = await data.json();
+    if (!user) redirect("/login");
+
+    return user;
   } catch (error) {
-    console.log('Failed to fetch user')
+    console.log('Failed to fetch user: ' + (error as Error).message)
     return null
   }
-})
+}

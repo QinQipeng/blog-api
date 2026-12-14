@@ -22,6 +22,13 @@ export async function decrypt(jwtToken: string | undefined = ''): Promise<JWTPay
   }
 }
 
+export async function getSession() {
+  const token = (await cookies()).get('access_token')?.value
+  const { sub: userId } = await decrypt(token);
+
+  return !userId ? {} : { isAuth: true, userId: userId, jtwToken: token }
+}
+
 export async function setSession(jwtToken: string): Promise<void> {
   const payload = await decrypt(jwtToken);
   console.log(payload)
