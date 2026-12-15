@@ -1,9 +1,9 @@
-import { User as UserModel } from "@/api/generated/prisma/client";
+import { User as UserModel } from "./index";
 import { Request } from 'express';
 
 declare global {
   namespace Express {
-    interface User extends UserModel{};
+    interface User extends UserModel{}
   }
 }
 

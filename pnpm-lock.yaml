@@ -312,6 +312,9 @@ importers:
 
   apps/author:
     dependencies:
+      '@blog-api/api':
+        specifier: workspace:*
+        version: link:../api
       '@blog-api/styles':
         specifier: workspace:*
         version: link:../../packages/styles

@@ -1,0 +1,1 @@
+export type { User, Comment, Post } from "@/api/generated/prisma/client"

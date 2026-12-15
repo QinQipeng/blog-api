@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@blog-api/api": "workspace:*",
     "@blog-api/styles": "workspace:*",
     "@blog-api/ui": "workspace:*",
     "dotenv": "^18.0.10",
