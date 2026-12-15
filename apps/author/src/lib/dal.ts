@@ -2,8 +2,9 @@ import 'server-only'
 import { redirect } from 'next/navigation'
 import { getSession } from './session'
 import "dotenv/config";
+import { User } from '@blog-api/api';
 
-export async function getCurrentUser() {
+export async function getCurrentUser(): Promise<User> {
   'use cache: private'
   const { isAuth, userId, jtwToken} = await getSession()
   if (!isAuth) redirect("/login");

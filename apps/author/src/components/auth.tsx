@@ -2,8 +2,29 @@
 
 import { CircleExclamationPoint, Lock } from "lucide-react";
 import Link from "next/link";
-import { useActionState } from "react";
+import { createContext, ReactNode, use, useActionState } from "react";
 import { Button, InputGroup, InputSection, ToggleInput } from "./ui";
+import { type User } from "@blog-api/api";
+
+const UserContext = createContext<Promise<User> | null>(null)
+
+export function UserProvider({
+  userPromise,
+  children,
+}: {
+  userPromise: Promise<User>
+  children: ReactNode
+}) {
+  return <UserContext value={userPromise}>{children}</UserContext>
+}
+
+export function useUser(): User {
+  const userPromise = use(UserContext);
+  if(!userPromise) {
+    throw new Error("useUser must be used witihin a UserProvider");
+  }
+  return use(userPromise);
+}
 
 export function LoginForm({ formAction } : { formAction: (state: any, formData: FormData) => Promise<any> }){
   const [state, action, pending] = useActionState(formAction, undefined);

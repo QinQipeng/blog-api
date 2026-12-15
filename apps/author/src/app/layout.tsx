@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "@blog-api/styles";
-import "./globals.css"
+import "./globals.css";
+import { UserProvider } from "@/components/auth";
+import { getCurrentUser } from "@/lib/dal";
+import { Suspense } from "react";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-})
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -14,12 +17,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const userPromise = getCurrentUser();
+  
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <UserProvider userPromise={userPromise}>
+          <Suspense fallback={<span>Loading...</span>}>{children}</Suspense>
+        </UserProvider>
+      </body>
     </html>
   );
 }
